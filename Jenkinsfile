@@ -1,0 +1,1 @@
+pipeline { agent any stages { stage("Clone") { steps { checkout scm } } stage("Install Dependencies") { steps { sh "pip3 install --break-system-packages pytest requests urllib3" } } stage("Run Tests") { steps { sh "pytest test_app.py -v" } } } }
